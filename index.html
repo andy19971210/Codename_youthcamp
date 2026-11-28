@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#b21f2a" />
+    <meta
+      name="description"
+      content="全方位品格真探索｜沉浸式解謎、互動劇場與品格教育"
+    />
+    <title>全方位品格真探索｜Codename DiSC</title>
+    <style>
+      :root {
+        --camp-red: #b21f2a;
+        --camp-yellow: #ffc51c;
+        --page-gutter: clamp(1rem, 4vw, 4rem);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        min-width: 320px;
+        background: var(--camp-red);
+      }
+
+      body {
+        min-height: 100svh;
+        margin: 0;
+        overflow-x: hidden;
+        background: var(--camp-red);
+        color: var(--camp-yellow);
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Noto Sans TC",
+          "PingFang TC", "Microsoft JhengHei", sans-serif;
+      }
+
+      main {
+        display: grid;
+        min-height: 100svh;
+        place-items: center;
+        padding: var(--page-gutter);
+      }
+
+      .poster-link {
+        display: block;
+        width: min(100%, 62rem);
+        line-height: 0;
+        transition: transform 180ms ease;
+      }
+
+      .poster-link:hover,
+      .poster-link:focus-visible {
+        transform: translateY(-0.25rem);
+      }
+
+      .poster-link:focus-visible {
+        outline: 0.2rem solid var(--camp-yellow);
+        outline-offset: 0.45rem;
+      }
+
+      .poster {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: calc(100svh - (var(--page-gutter) * 2));
+        object-fit: contain;
+        border: 0;
+        box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 18%);
+      }
+
+      .fallback {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      @media (max-width: 640px) {
+        main {
+          min-height: auto;
+          padding: 0.75rem;
+        }
+
+        .poster-link {
+          width: 100%;
+        }
+
+        .poster {
+          max-height: none;
+          box-shadow: none;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .poster-link {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a
+        class="poster-link"
+        href="assets/web-poster.png"
+        target="_blank"
+        rel="noopener"
+        aria-label="開啟全方位品格真探索海報原圖"
+      >
+        <img
+          class="poster"
+          src="assets/web-poster.png"
+          alt="全方位品格真探索。跨越時空之謎，在現代展開，善用每一個資源，找到真正的答案。沉浸式解謎、互動劇場、品格教育。Coming soon。"
+        />
+      </a>
+      <p class="fallback">
+        全方位品格真探索 Codename DiSC。沉浸式解謎、互動劇場與品格教育。
+      </p>
+    </main>
+  </body>
+</html>
