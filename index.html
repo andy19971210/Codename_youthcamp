@@ -4,14 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#b21f2a" />
-
     <meta
       name="description"
       content="全方位品格真探索｜沉浸式解謎、互動劇場與品格教育"
     />
-
     <title>全方位品格真探索｜Codename DiSC</title>
-
     <style>
       :root {
         --camp-red: #b21f2a;
@@ -31,28 +28,20 @@
       }
 
       body {
-        min-width: 320px;
-        min-height: 100vh;
         min-height: 100svh;
         margin: 0;
         overflow-x: hidden;
         background: var(--camp-red);
         color: var(--camp-yellow);
-        font-family:
-          system-ui,
-          -apple-system,
-          BlinkMacSystemFont,
-          "Noto Sans TC",
-          "PingFang TC",
-          "Microsoft JhengHei",
-          sans-serif;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Noto Sans TC",
+          "PingFang TC", "Microsoft JhengHei", sans-serif;
       }
 
       main {
-        display: grid;
-        min-height: 100vh;
+        display: flex;
         min-height: 100svh;
-        place-items: center;
+        flex-direction: column;
+        align-items: center;
         padding: var(--page-gutter);
       }
 
@@ -60,7 +49,6 @@
         display: block;
         width: min(100%, 62rem);
         line-height: 0;
-        text-decoration: none;
         transition: transform 180ms ease;
       }
 
@@ -84,6 +72,234 @@
         box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 18%);
       }
 
+      .menu-toggle {
+        position: fixed;
+        z-index: 30;
+        top: clamp(1rem, 3vw, 2rem);
+        right: clamp(1rem, 3vw, 2rem);
+        display: grid;
+        width: 3.25rem;
+        height: 3.25rem;
+        place-items: center;
+        padding: 0;
+        border: 2px solid var(--camp-yellow);
+        border-radius: 50%;
+        background: var(--camp-red);
+        color: var(--camp-yellow);
+        cursor: pointer;
+        box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 18%);
+      }
+
+      .menu-toggle:hover,
+      .menu-toggle:focus-visible {
+        background: var(--camp-yellow);
+        color: var(--camp-red);
+      }
+
+      .menu-toggle:focus-visible,
+      .menu-close:focus-visible,
+      .menu-link:focus-visible {
+        outline: 3px solid #ffffff;
+        outline-offset: 4px;
+      }
+
+      .hamburger {
+        display: grid;
+        gap: 5px;
+      }
+
+      .hamburger span {
+        display: block;
+        width: 1.35rem;
+        height: 2px;
+        background: currentColor;
+        transition: transform 180ms ease, opacity 180ms ease;
+      }
+
+      .menu-toggle[aria-expanded="true"] .hamburger span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+      }
+
+      .menu-toggle[aria-expanded="true"] .hamburger span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .menu-toggle[aria-expanded="true"] .hamburger span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+      }
+
+      .menu-backdrop {
+        position: fixed;
+        z-index: 20;
+        inset: 0;
+        visibility: hidden;
+        background: rgb(0 0 0 / 48%);
+        opacity: 0;
+        transition: opacity 220ms ease, visibility 220ms ease;
+      }
+
+      .menu-panel {
+        position: fixed;
+        z-index: 25;
+        top: 0;
+        right: 0;
+        display: flex;
+        width: min(88vw, 27rem);
+        height: 100svh;
+        flex-direction: column;
+        padding: 6rem clamp(1.5rem, 5vw, 3rem) 2rem;
+        overflow-y: auto;
+        background: var(--camp-red);
+        color: var(--camp-yellow);
+        box-shadow: -1rem 0 3rem rgb(0 0 0 / 22%);
+        transform: translateX(100%);
+        transition: transform 260ms ease;
+      }
+
+      .menu-panel.is-open {
+        transform: translateX(0);
+      }
+
+      .menu-backdrop.is-open {
+        visibility: visible;
+        opacity: 1;
+      }
+
+      .menu-close {
+        position: absolute;
+        top: 1.5rem;
+        right: 1.5rem;
+        width: 2.5rem;
+        height: 2.5rem;
+        border: 1px solid var(--camp-yellow);
+        border-radius: 50%;
+        background: transparent;
+        color: var(--camp-yellow);
+        cursor: pointer;
+        font-size: 1.5rem;
+        line-height: 1;
+      }
+
+      .menu-title {
+        margin: 0 0 0.4rem;
+        color: var(--camp-yellow);
+        font-size: 1.75rem;
+        line-height: 1.2;
+      }
+
+      .menu-subtitle {
+        margin: 0 0 2rem;
+        color: rgb(255 197 28 / 72%);
+        font-size: 0.95rem;
+        letter-spacing: 0.08em;
+      }
+
+      .menu-nav {
+        display: grid;
+        gap: 0.5rem;
+      }
+
+      .menu-link {
+        display: block;
+        padding: 0.85rem 0;
+        border-bottom: 1px solid rgb(255 197 28 / 36%);
+        color: var(--camp-yellow);
+        font-size: 1.08rem;
+        font-weight: 700;
+        line-height: 1.5;
+        text-decoration: none;
+      }
+
+      .menu-link:hover {
+        padding-left: 0.5rem;
+        color: #ffffff;
+      }
+
+      .menu-note {
+        margin-top: auto;
+        padding-top: 2rem;
+        color: rgb(255 255 255 / 76%);
+        font-size: 0.9rem;
+        line-height: 1.7;
+      }
+
+      .content-section {
+        width: min(100%, 62rem);
+        margin: clamp(3rem, 9vw, 7rem) auto 0;
+        scroll-margin-top: 2rem;
+      }
+
+      .content-section h2 {
+        margin: 0 0 1rem;
+        color: var(--camp-yellow);
+        font-size: clamp(1.6rem, 4vw, 2.5rem);
+        line-height: 1.25;
+      }
+
+      .content-section h2::before {
+        display: block;
+        width: 3rem;
+        height: 3px;
+        margin-bottom: 0.9rem;
+        background: var(--camp-yellow);
+        content: "";
+      }
+
+      .content-section p {
+        max-width: 48rem;
+        margin: 0;
+        color: #ffffff;
+        font-size: clamp(1rem, 2vw, 1.2rem);
+        line-height: 1.9;
+      }
+
+      .content-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top: 1.75rem;
+      }
+
+      .content-card {
+        padding: 1.25rem;
+        border: 1px solid rgb(255 197 28 / 44%);
+        background: rgb(0 0 0 / 10%);
+      }
+
+      .content-card h3 {
+        margin: 0 0 0.6rem;
+        color: var(--camp-yellow);
+        font-size: 1.15rem;
+      }
+
+      .content-card p {
+        color: rgb(255 255 255 / 88%);
+        font-size: 1rem;
+        line-height: 1.75;
+      }
+
+      .schedule-list {
+        display: grid;
+        gap: 0.75rem;
+        margin: 1.75rem 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .schedule-list li {
+        display: grid;
+        grid-template-columns: 5rem 1fr;
+        gap: 1rem;
+        padding: 1rem 0;
+        border-bottom: 1px solid rgb(255 197 28 / 36%);
+        color: #ffffff;
+        line-height: 1.7;
+      }
+
+      .schedule-list strong {
+        color: var(--camp-yellow);
+      }
+
       .loading-status {
         display: flex;
         align-items: center;
@@ -96,6 +312,7 @@
         letter-spacing: 0.18em;
         line-height: 1.4;
         text-align: center;
+        text-transform: none;
         animation: loading-breathe 3.2s ease-in-out infinite;
       }
 
@@ -124,7 +341,6 @@
         100% {
           opacity: 0.55;
         }
-
         50% {
           opacity: 1;
         }
@@ -136,7 +352,6 @@
           opacity: 0.25;
           transform: translateY(0);
         }
-
         45% {
           opacity: 1;
           transform: translateY(-0.12em);
@@ -170,23 +385,33 @@
           box-shadow: none;
         }
 
-        .poster-link:hover,
-        .poster-link:focus-visible {
-          transform: none;
-        }
-
         .loading-status {
           margin-bottom: 1rem;
           font-size: 1rem;
         }
+
+        .content-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .content-section {
+          margin-top: 4rem;
+        }
+
+        .schedule-list li {
+          grid-template-columns: 4.5rem 1fr;
+          gap: 0.75rem;
+        }
       }
 
       @media (prefers-reduced-motion: reduce) {
-        .poster-link,
+        .poster-link {
+          transition: none;
+        }
+
         .loading-status,
         .loading-dot {
           animation: none;
-          transition: none;
         }
 
         .loading-status {
@@ -196,26 +421,68 @@
         .loading-dot {
           opacity: 0.8;
         }
+
+        .menu-backdrop,
+        .menu-panel,
+        .hamburger span,
+        .menu-link {
+          transition: none;
+        }
       }
     </style>
   </head>
-
   <body>
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label="開啟網站選單"
+      aria-controls="site-menu"
+      aria-expanded="false"
+    >
+      <span class="hamburger" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+
+    <div class="menu-backdrop" data-menu-close></div>
+
+    <aside class="menu-panel" id="site-menu" aria-hidden="true">
+      <button class="menu-close" type="button" aria-label="關閉網站選單">
+        ×
+      </button>
+
+      <h1 class="menu-title">全方位品格真探索</h1>
+      <p class="menu-subtitle">Codename DiSC</p>
+
+      <nav class="menu-nav" aria-label="主要內容">
+        <a class="menu-link" href="#about">我們是誰</a>
+        <a class="menu-link" href="#camp">品格偵探營是什麼</a>
+        <a class="menu-link" href="#learning">參加後的學習</a>
+        <a class="menu-link" href="#preview">活動預告</a>
+      </nav>
+
+      <p class="menu-note">
+        從疑點開始，和不同的人一起尋找答案。
+      </p>
+    </aside>
+
     <main>
       <a
         class="poster-link"
         href="./Web.png"
         target="_blank"
-        rel="noopener noreferrer"
+        rel="noopener"
         aria-label="開啟全方位品格真探索海報原圖"
       >
         <img
           class="poster"
           src="./Web.png"
           alt="全方位品格真探索。跨越時空之謎，在現代展開，善用每一個資源，找到真正的答案。沉浸式解謎、互動劇場、品格教育。Coming soon。"
+          data-image-paths="./Web.png,./web.png,./Web.PNG,./assets/web-poster.png,./assets/Web.png,../Web.png,../web.png,../assets/web-poster.png"
         />
       </a>
-
       <p class="loading-status" role="status" aria-live="polite">
         Coming soon
         <span class="loading-dots" aria-hidden="true">
@@ -225,9 +492,161 @@
         </span>
       </p>
 
+      <section class="content-section" id="about">
+        <h2>我們是誰</h2>
+        <p>
+          我們是一群相信孩子能夠思考、提問、合作，也能在遊戲中練習真實生活的大學生與帶領者。我們不急著替孩子貼上固定標籤，而是陪伴他們看見自己與別人的不同，並一起找到可以同行的方式。
+        </p>
+      </section>
+
+      <section class="content-section" id="camp">
+        <h2>品格偵探營是什麼</h2>
+        <p>
+          品格偵探營是一場以聖經故事、互動劇場、解謎任務與小組合作組成的三日營隊。每當校園出現疑點，學生就會進入全方位偵探所，從故事中的人物、線索和選擇開始，釐清問題，再一起完成行動。
+        </p>
+
+        <div class="content-grid">
+          <article class="content-card">
+            <h3>沉浸式解謎</h3>
+            <p>
+              從海龜湯、邏輯題與偵探任務中學習觀察、提問、查證與修正假設。
+            </p>
+          </article>
+
+          <article class="content-card">
+            <h3>互動劇場</h3>
+            <p>
+              以亞伯拉罕、彼得、以斯帖與保羅的故事為基底，讓孩子在角色與案件中思考人的選擇。
+            </p>
+          </article>
+
+          <article class="content-card">
+            <h3>DiSC 合作</h3>
+            <p>
+              D、I、S、C 是可以練習、交換和互相補足的行動能力，不是用來固定定義孩子的標籤。
+            </p>
+          </article>
+
+          <article class="content-card">
+            <h3>耶穌的眼光</h3>
+            <p>
+              最後從耶穌如何接納、尋找、供應與看待人，重新理解能力、身份與人的價值。
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-section" id="learning">
+        <h2>參加後的學習</h2>
+        <p>
+          孩子帶走的不只是一張身份卡或一次遊戲的勝負，而是一次次實際練習後，對自己、別人與群體更清楚的理解。
+        </p>
+
+        <div class="content-grid">
+          <article class="content-card">
+            <h3>看見差異</h3>
+            <p>知道不同的速度、表達方式與需要，不必立刻判斷誰比較好。</p>
+          </article>
+
+          <article class="content-card">
+            <h3>提出好問題</h3>
+            <p>分清楚事實、推測與仍要查證的地方，學習在不確定中繼續思考。</p>
+          </article>
+
+          <article class="content-card">
+            <h3>一起完成</h3>
+            <p>知道何時要先行動、邀請別人、陪伴需要，或把規則和條件說清楚。</p>
+          </article>
+
+          <article class="content-card">
+            <h3>重新理解自己</h3>
+            <p>明白測驗、角色與能力卡都是工具，不能完全決定一個人的身份與價值。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-section" id="preview">
+        <h2>活動預告</h2>
+        <p>
+          全方位偵探所即將開門。三天活動將從迎新橋的第一個疑點開始，經過發聲與群體的案件，最後一起面對改變、重新加入，以及耶穌的特別之處。
+        </p>
+
+        <ul class="schedule-list">
+          <li>
+            <strong>第一天</strong>
+            <span>迎新橋的第一個疑點：亞伯拉罕接待陌生人與彼得蒙召。</span>
+          </li>
+          <li>
+            <strong>第二天</strong>
+            <span>誰應該先開口：以斯帖在風險中為群體發聲。</span>
+          </li>
+          <li>
+            <strong>第三天</strong>
+            <span>從追捕者到見證人：保羅重新學習成為見證人，並以耶穌收束。</span>
+          </li>
+        </ul>
+      </section>
+
       <p class="fallback">
         全方位品格真探索 Codename DiSC。沉浸式解謎、互動劇場與品格教育。
       </p>
     </main>
+    <script>
+      const poster = document.querySelector(".poster");
+      const imagePaths = poster.dataset.imagePaths.split(",");
+      let imageIndex = 0;
+
+      poster.addEventListener("error", () => {
+        imageIndex += 1;
+        if (imageIndex < imagePaths.length) {
+          poster.src = imagePaths[imageIndex];
+        }
+      });
+
+      if (poster.complete && poster.naturalWidth === 0) {
+        poster.dispatchEvent(new Event("error"));
+      }
+
+      const menuToggle = document.querySelector(".menu-toggle");
+      const menuPanel = document.querySelector(".menu-panel");
+      const menuBackdrop = document.querySelector(".menu-backdrop");
+      const menuClose = document.querySelector(".menu-close");
+      const menuLinks = document.querySelectorAll(".menu-link");
+
+      function openMenu() {
+        menuToggle.setAttribute("aria-expanded", "true");
+        menuPanel.setAttribute("aria-hidden", "false");
+        menuPanel.classList.add("is-open");
+        menuBackdrop.classList.add("is-open");
+        menuClose.focus();
+      }
+
+      function closeMenu() {
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuPanel.setAttribute("aria-hidden", "true");
+        menuPanel.classList.remove("is-open");
+        menuBackdrop.classList.remove("is-open");
+        menuToggle.focus();
+      }
+
+      menuToggle.addEventListener("click", () => {
+        const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+        if (isOpen) {
+          closeMenu();
+        } else {
+          openMenu();
+        }
+      });
+
+      menuClose.addEventListener("click", closeMenu);
+      menuBackdrop.addEventListener("click", closeMenu);
+      menuLinks.forEach((link) => link.addEventListener("click", closeMenu));
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          closeMenu();
+        }
+      });
+    </script>
   </body>
 </html>
